@@ -65,6 +65,34 @@ class ImportTest(unittest.TestCase):
         daten = bibliothek.get(force=True)
         return daten, {e["name"]: e for e in daten["items"].values()}
 
+    def test_zweite_quelle_zaehlt_weiter_und_traegt_ihren_tag(self):
+        self.lauf()
+        erste = {e["name"] for e in self.elemente()[1].values()}
+        self.quelle = self.root / "Eigenes"
+        self.ton("Paket/Car Horn Honk.wav", "pcm_s16le", 48000)
+        self.lauf("--tag", "Quelle Erfunden")
+        _, nach_name = self.elemente()
+        neu = [e for name, e in nach_name.items() if name not in erste]
+        self.assertEqual(len(neu), 1)
+        self.assertEqual(len(nach_name), len(erste) + 1, "Die Aufnahmen der ersten Quelle müssen bleiben")
+        self.assertIn("Quelle Erfunden", neu[0]["tags"])
+        self.assertFalse(any("Quelle Erfunden" in e["tags"] for n, e in nach_name.items() if n in erste))
+        nummern = lambda namen: [int(n.split(". ")[0]) for n in namen]
+        ordner = neu[0]["folders"]
+        vorhandene = [n for n, e in nach_name.items() if n in erste and e["folders"] == ordner]
+        self.assertGreater(nummern([neu[0]["name"]])[0], max(nummern(vorhandene), default=0))
+
+    def test_beschaedigte_mp3_wird_gerettet(self):
+        self.ton("Hersteller A/Reden/Speech Example.mp3", "libmp3lame", 44100)
+        pfad = self.quelle / "Hersteller A/Reden/Speech Example.mp3"
+        daten = bytearray(pfad.read_bytes())
+        mitte = len(daten) // 2
+        daten[mitte:mitte + 600] = b"\x00" * 600   # ein Stück mitten im Ton zerstören
+        pfad.write_bytes(bytes(daten))
+        self.lauf()
+        zeilen = [json.loads(z) for z in (self.owl / "fertig.jsonl").read_text(encoding="utf-8").splitlines()]
+        self.assertTrue(any(z["quelle"].endswith("Speech Example.mp3") for z in zeilen))
+
     def test_ganzer_lauf(self):
         vorher = fingerabdruck(self.quelle)
         self.lauf()

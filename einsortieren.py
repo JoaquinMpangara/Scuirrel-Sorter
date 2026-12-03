@@ -180,6 +180,26 @@ def plane(quelle, eintraege):
     return plan
 
 
+def setze_fort(plan, fertig, tags=()):
+    """Passt einen Plan an eine Bibliothek an, in der schon Aufnahmen aus anderen Quellen liegen.
+
+    Die Nummern laufen je Zielordner hinter der höchsten vorhandenen weiter, und jede Aufnahme
+    bekommt die zusätzlichen Tags (z. B. wem die Sammlung gehört). fertig sind die Zeilen aus fertig.jsonl.
+    """
+    eigene = {p["quelle"] for p in plan}
+    hoechste = collections.Counter()
+    for z in fertig:
+        nummer = re.match(r"(\d+)\. ", z.get("name", ""))
+        if z["quelle"] not in eigene and nummer:
+            ort = tuple(z["ordner"])
+            hoechste[ort] = max(hoechste[ort], int(nummer.group(1)))
+    for p in plan:
+        p["nummer"] += hoechste[(p["haupt"], p["unter"])]
+        p["name"] = dateiname(f"{p['nummer']}. {p['regelname']}")
+        p["tags"] = list(dict.fromkeys([*p["tags"], *tags]))
+    return plan
+
+
 # --- 3. Eagle-Bibliothek ------------------------------------------------------------------------
 
 class Bibliothek:
@@ -262,8 +282,7 @@ def konvertiere(quelldatei, zieldatei, fmt, eintrag):
     ordner = f"{eintrag['haupt']} / {eintrag['unter']}".strip(" /")
     angaben = {"title": eintrag["name"], "comment": f"Original: {eintrag['original']} | Quelle: {eintrag['quelle']}",
                "genre": ordner, "album": " · ".join(eintrag["tags"][-3:-1])}
-    befehl = ["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-y", "-i", str(quelldatei), "-map", "0:a:0",
-              "-map_metadata", "-1", "-map_chapters", "-1"]
+    befehl = ["-y", "-i", str(quelldatei), "-map", "0:a:0", "-map_metadata", "-1", "-map_chapters", "-1"]
     if endung == "wav":
         # BWF: der bext-Block, den Schnittprogramme und Sounddatenbanken lesen. Die Beschreibung fasst
         # höchstens 256 Zeichen. Die INFO-Angaben oben bleiben daneben für alle anderen Programme.
@@ -276,9 +295,15 @@ def konvertiere(quelldatei, zieldatei, fmt, eintrag):
         optionen = optionen + ["-write_bext", "1"]
     for schluessel, wert in angaben.items():
         befehl += ["-metadata", f"{schluessel}={wert}"]
-    ergebnis = subprocess.run(befehl + optionen + [str(zieldatei)], stderr=subprocess.PIPE, timeout=3600)
-    if ergebnis.returncode or not zieldatei.is_file() or not zieldatei.stat().st_size:
-        raise ValueError(ergebnis.stderr.decode("utf-8", "replace").strip()[-200:] or "Konvertierung fehlgeschlagen")
+    # Erst streng: jeder Lesefehler bricht ab. Scheitert das, noch einmal nachsichtig. Dann überspringt
+    # FFmpeg das beschädigte Stück (oft ein einzelner Rahmen in alten MP3) und rettet den Rest.
+    for streng in (["-xerror"], []):
+        ergebnis = subprocess.run(["ffmpeg", "-nostdin", "-v", "error"] + streng + befehl + optionen + [str(zieldatei)],
+                                  stderr=subprocess.PIPE, timeout=3600)
+        if not ergebnis.returncode and zieldatei.is_file() and zieldatei.stat().st_size > 1024:
+            return "" if streng else "beschädigte Stelle übersprungen"
+        zieldatei.unlink(missing_ok=True)
+    raise ValueError(ergebnis.stderr.decode("utf-8", "replace").strip()[-200:] or "Konvertierung fehlgeschlagen")
 
 
 def fuehre_aus(quelle, ziel, plan, fmt, arbeiter=6, melde=print):
@@ -299,7 +324,10 @@ def fuehre_aus(quelle, ziel, plan, fmt, arbeiter=6, melde=print):
     def eine(p):
         arbeit = owl / "arbeit" / f"{neue_id()}.{endung}"
         try:
-            konvertiere(quelle / p["quelle"], arbeit, fmt, p)
+            hinweis = konvertiere(quelle / p["quelle"], arbeit, fmt, p)
+            if hinweis:
+                with schreibsperre, open(owl / "hinweise.txt", "a", encoding="utf-8") as f:
+                    f.write(f"{p['quelle']}: {hinweis}\n")
             notiz = f"Original: {p['original']}\nQuelle: {p['quelle']}\nZuordnung: {p['stuetze']}"
             kennung, abgelegt = bibliothek.lege_ab(arbeit, p["name"], endung, bibliothek.ordner(p["haupt"], p["unter"]),
                                                    p["tags"], notiz, p["dauer"])
@@ -357,6 +385,8 @@ def main(argumente=None):
     p.add_argument("--format", choices=FORMATE, default="wav16", help="Zielformat, Standard: wav16")
     p.add_argument("--stichprobe", type=int, default=0, help="Nur so viele Dateien, gleichmäßig über alle Ordner")
     p.add_argument("--nur-plan", action="store_true", help="Nur planen und plan.json schreiben, nichts konvertieren")
+    p.add_argument("--tag", action="append", default=[], help="Zusätzlicher Tag für jede Aufnahme dieses Laufs, "
+                   "mehrfach möglich, z. B. --tag \"Quelle Joaquin\"")
     p.add_argument("--arbeiter", type=int, default=6, help="Wie viele Dateien gleichzeitig konvertiert werden")
     a = p.parse_args(argumente)
     quelle, ziel = pruefe_orte(a.quelle, a.ziel)
@@ -373,7 +403,10 @@ def main(argumente=None):
         dateien = [dateien[int(i * schritt)] for i in range(a.stichprobe)]
     print(f"{len(dateien)} Audiodateien. Lese Kopfdaten …")
     eintraege = lies_quelle(quelle, dateien, owl / "quelle.jsonl")
-    plan = plane(quelle, eintraege)
+    fertig_datei = owl / "fertig.jsonl"
+    fertig = [json.loads(z) for z in fertig_datei.read_text(encoding="utf-8").splitlines() if z.strip()] \
+        if fertig_datei.exists() else []
+    plan = setze_fort(plane(quelle, eintraege), fertig, a.tag)
     schreibe_json(owl / "plan.json", plan)
     stuetzen = collections.Counter(e["stuetze"] for e in plan)
     print(f"Plan: {len(plan)} Dateien in {len({(e['haupt'], e['unter']) for e in plan})} Ordnern · "

@@ -122,6 +122,10 @@ python3 einsortieren.py --quelle /Pfad/Archiv --ziel /Pfad/Name.library --format
 - `GET /api/klang?q=violin` liefert die Aufnahmen, die danach klingen. Das ist der
   Anschluss für Motion Studio. Der Server muss dafür mit `.venv/bin/python` laufen
   (`start.command` macht das von selbst).
+- `ordner` grenzt ein: ein Hauptordner (`Tiere`) oder mit Unterordner (`Tiere / Vögel`). Ohne `lib`
+  nimmt die Suche die aktive Bibliothek, wenn sie ein Hörverzeichnis hat, sonst die erste mit einem.
+- `GET /api/klang/stueck?id=…&von=12&laenge=8` liefert einen Abschnitt einer Aufnahme als WAV
+  (höchstens 180 Sekunden). Motion Studio holt damit die Atmo der Shots für die Filmausgabe.
 - `vertonen.py` nimmt einen stummen Film, die Klang-Ereignisse einer Szene und
   einen Plan mit Suchfragen und mischt daraus die Tonspur.
 

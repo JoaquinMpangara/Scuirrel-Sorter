@@ -8,8 +8,10 @@ Braucht numpy, torch und transformers. Die liegen in .venv, der Server muss also
 .venv/bin/python laufen. Ohne sie meldet die Suche das, der Rest des Servers läuft weiter.
 Das Modell wird erst bei der ersten Frage geladen und bleibt dann im Speicher.
 """
+import io
 import json
 import threading
+import wave
 from pathlib import Path
 
 FELDER = ("id", "name", "ordner", "merkmal", "handlung", "umgebung", "tags", "dauer", "kanaele", "gehoert")
@@ -69,13 +71,14 @@ def suche(bibliothek, text, anzahl=10, ordner="", ohr=None):
     """Die Aufnahmen, die am ehesten nach dem Text klingen, beste zuerst.
 
     text    englisch, z. B. "violin" oder "car passing by"
-    ordner  nur in diesem Hauptordner suchen, z. B. "Tiere"
+    ordner  nur in diesem Ordner suchen: Hauptordner ("Tiere") oder mit Unterordner ("Tiere / Vögel")
     Jeder Treffer trägt naehe (höher ist ähnlicher) und die Felder aus dem Hörverzeichnis.
     """
     text = " ".join(str(text or "").split())
     if not text:
         raise ValueError("Suchtext fehlt.")
     anzahl = max(1, min(int(anzahl or 10), HOECHSTENS))
+    stufen = [teil.strip() for teil in str(ordner or "").split(" / ") if teil.strip()]
     with _lock:  # ein Modell, eine Frage zur Zeit
         eintraege, matrix = lade(bibliothek)
         if not len(eintraege):
@@ -84,7 +87,7 @@ def suche(bibliothek, text, anzahl=10, ordner="", ohr=None):
     treffer = []
     for i in (-naehe).argsort():
         e = eintraege[i]
-        if not matrix[i].any() or (ordner and (e.get("ordner") or [""])[0] != ordner):
+        if not matrix[i].any() or (e.get("ordner") or [])[:len(stufen)] != stufen:
             continue  # ohne lesbaren Ton oder im falschen Ordner
         treffer.append({**{f: e[f] for f in FELDER if f in e}, "naehe": round(float(naehe[i]), 3)})
         if len(treffer) == anzahl:
@@ -98,3 +101,30 @@ def vokabeln(bibliothek):
     if not datei.is_file():
         raise NichtBereit(f"{Path(bibliothek).name} hat noch keine Klang-Vokabeln. Erst vokabular.py laufen lassen.")
     return json.loads(datei.read_text(encoding="utf-8"))
+
+
+STUECK_HOECHSTENS = 180.0   # Sekunden
+
+
+def stueck(bibliothek, kennung, von=0.0, laenge=30.0):
+    """Ein Stück einer Aufnahme als WAV-Bytes, für die Filmausgabe von Motion Studio.
+
+    Liest nur den verlangten Abschnitt. Die Aufnahme selbst bleibt unberührt.
+    """
+    eintraege, _ = lade(bibliothek)
+    eintrag = next((e for e in eintraege if e.get("id") == kennung), None)
+    if eintrag is None:
+        raise ValueError("Diese Aufnahme gibt es im Hörverzeichnis nicht.")
+    von, laenge = max(0.0, float(von or 0)), max(0.05, min(float(laenge or 30), STUECK_HOECHSTENS))
+    with wave.open(str(Path(bibliothek) / eintrag["datei"]), "rb") as quelle:
+        takt = quelle.getframerate()
+        erster = min(int(von * takt), max(0, quelle.getnframes() - 1))
+        quelle.setpos(erster)
+        daten = quelle.readframes(int(laenge * takt))
+        puffer = io.BytesIO()
+        with wave.open(puffer, "wb") as ziel:
+            ziel.setnchannels(quelle.getnchannels())
+            ziel.setsampwidth(quelle.getsampwidth())
+            ziel.setframerate(takt)
+            ziel.writeframes(daten)
+    return puffer.getvalue()

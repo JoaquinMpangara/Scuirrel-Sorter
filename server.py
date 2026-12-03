@@ -683,11 +683,23 @@ def local_origin(origin):
     return ip.is_private or ip.is_loopback
 
 
-def klang_search(query):
-    """Sound search for Motion Studio: the recordings that sound most like the text."""
-    lib = REG.pick((query.get("lib") or [None])[0])
+def klang_lib(query):
+    """The library a sound request means: the named one, else the active one if it has a listening index,
+    else the first registered library that has one. Motion Studio asks without knowing library names."""
+    wanted = (query.get("lib") or [None])[0]
+    lib = REG.pick(wanted)
+    if not wanted:
+        has_index = lambda path: (Path(path).with_suffix(".owl") / "hoerverzeichnis" / "vektoren.f32").is_file()
+        if lib is None or not has_index(lib.path):
+            lib = next((REG.lib(p) for p in REG.cfg.get("libraries", []) if has_index(p)), lib)
     if lib is None:
         raise klang.NichtBereit("Keine aktive Bibliothek.")
+    return lib
+
+
+def klang_search(query):
+    """Sound search for Motion Studio: the recordings that sound most like the text."""
+    lib = klang_lib(query)
     key = lib_key(lib.path)
     hits = klang.suche(lib.path, (query.get("q") or [""])[0], (query.get("n") or [10])[0],
                        (query.get("ordner") or [""])[0])
@@ -804,12 +816,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send_json({"error": str(e)}, 400)
             return self._send_file(f) if f else self._send_json({"error": "not found"}, 404)
 
-        if parts in (["api", "klang"], ["api", "klang", "vokabeln"]):
+        if parts in (["api", "klang"], ["api", "klang", "vokabeln"], ["api", "klang", "stueck"]):
             try:
+                if parts[-1] == "stueck":  # a cut piece of one recording, for Motion Studio's film export
+                    lib = klang_lib(query)
+                    daten = klang.stueck(lib.path, (query.get("id") or [""])[0],
+                                         (query.get("von") or [0])[0], (query.get("laenge") or [30])[0])
+                    return self._send(200, daten, "audio/wav")
                 if len(parts) == 3:  # the sound knowledge as glossary rows for Motion Studio
-                    lib = REG.pick((query.get("lib") or [None])[0])
-                    if lib is None:
-                        raise klang.NichtBereit("Keine aktive Bibliothek.")
+                    lib = klang_lib(query)
                     return self._send_json(klang.vokabeln(lib.path))
                 return self._send_json(klang_search(query))
             except klang.NichtBereit as e:

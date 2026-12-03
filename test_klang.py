@@ -54,6 +54,26 @@ class KlangTest(Probe):
         self.assertEqual(self.namen("church bell", ordner="Anderswo"), [])
         self.assertEqual(self.namen("church bell", ordner="Test"), ["HOCH", "TIEF"])
 
+    def test_unterordner_grenzt_weiter_ein(self):
+        self.eintraege[0]["ordner"] = ["Test", "Oben"]
+        self.schreibe()
+        klang._verzeichnisse.clear()
+        erster = self.eintraege[0]["id"]
+        self.assertEqual(self.namen("church bell", ordner="Test / Oben"), [erster])
+        self.assertEqual(self.namen("church bell", ordner="Test / Unten"), [])
+        self.assertEqual(len(self.namen("church bell", ordner="Test")), 2)
+
+    def test_stueck_ist_ein_abschnitt_der_aufnahme(self):
+        import io
+        import wave
+        with wave.open(str(self.bibliothek / "images" / "HOCH.wav"), "rb") as ganz:
+            takt, bilder = ganz.getframerate(), ganz.getnframes()
+        with wave.open(io.BytesIO(klang.stueck(self.bibliothek, "HOCH", 0.1, 0.2)), "rb") as teil:
+            self.assertEqual(teil.getframerate(), takt)
+            self.assertEqual(teil.getnframes(), min(int(0.2 * takt), bilder - int(0.1 * takt)))
+        with self.assertRaisesRegex(ValueError, "gibt es"):
+            klang.stueck(self.bibliothek, "FEHLT")
+
     def test_aufnahme_ohne_ton_ist_kein_treffer(self):
         (self.bibliothek / "images" / "KAPUTT.wav").write_text("kein Ton")
         self.eintraege.append({"id": "KAPUTT", "datei": "images/KAPUTT.wav", "name": "KAPUTT", "ordner": ["Test", ""]})
@@ -99,6 +119,12 @@ class ServerwegTest(Probe):
         (treffer,) = antwort["treffer"]
         self.assertEqual(treffer["id"], "HOCH")
         self.assertEqual(treffer["media"], f"/media/HOCH?lib={antwort['bibliothek']}")
+
+    def test_stueck_kommt_als_wav(self):
+        adresse = f"http://127.0.0.1:{self.dienst.server_port}/api/klang/stueck?id=HOCH&von=0&laenge=0.1"
+        with urllib.request.urlopen(adresse) as antwort:
+            self.assertEqual(antwort.headers["Content-Type"], "audio/wav")
+            self.assertEqual(antwort.read(4), b"RIFF")
 
     def test_vokabeln_kommen_im_format_des_wissensschatzes(self):
         import vokabular

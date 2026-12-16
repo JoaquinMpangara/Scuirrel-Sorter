@@ -1,0 +1,172 @@
+{
+  "format": "scuirrel/1",
+  "created": "2026-12-16",
+  "workspace": {
+    "version": 1,
+    "rootId": "bestand-20261216",
+    "active": "bestand-20261216",
+    "nodes": [
+      {
+        "id": "bestand-20261216",
+        "parent": null,
+        "type": "board",
+        "title": "Bestand · 16.12.2026",
+        "x": 0,
+        "y": 0,
+        "w": 300,
+        "color": "white"
+      },
+      {
+        "id": "bestand-20261216-0",
+        "parent": "bestand-20261216",
+        "type": "note",
+        "title": "Mockup · keine Produktionsfreigabe",
+        "body": "Die Vorschau zeigt Karten und öffnet Werkzeuge. Eine zentrale Steuerung ist nicht belegt.\n\nAbnahme offen · Einen Auftrag anlegen, ausführen und sein Ergebnis nach Neuladen unter derselben ID wiederfinden.",
+        "x": 24,
+        "y": 24,
+        "w": 338,
+        "color": "yellow"
+      },
+      {
+        "id": "bestand-20261216-1",
+        "parent": "bestand-20261216",
+        "type": "note",
+        "title": "Pinnwand · lokal",
+        "body": "Karten, Medien, Unterboards, Verbindungen und JSON-Import sind im Code vorhanden. Änderungen liegen in IndexedDB. Externe Medien fehlen teilweise.\n\nAbnahme offen · Karte verschieben, verbinden, neu laden und auf einem zweiten Gerät mit Medien wiederherstellen.",
+        "x": 394,
+        "y": 24,
+        "w": 338,
+        "color": "white"
+      },
+      {
+        "id": "bestand-20261216-2",
+        "parent": "bestand-20261216",
+        "type": "note",
+        "title": "Codebrücke · Import",
+        "body": "Berichte, Prüfsummen und Modulbezüge stammen aus Exporten. Fünf Importtests bestanden. Ein Rückkanal zum Repository fehlt.\n\nAbnahme offen · Einen Befund an eine echte Revision binden und den zugehörigen Prüfstatus erneut aus der Quelle lesen.",
+        "x": 764,
+        "y": 24,
+        "w": 338,
+        "color": "white"
+      },
+      {
+        "id": "bestand-20261216-3",
+        "parent": "bestand-20261216",
+        "type": "note",
+        "title": "Quellarchiv · ab 22.10.2026",
+        "body": "Die Vorschau verlinkt GitHub und zeigt vier ausgewählte Stände. Für 22.–31. Oktober ergab die Suche in beiden Repositories keine Treffer. Die Vollständigkeit ist offen.\n\nAbnahme offen · Quellen und Datumsgrenzen je Projekt abgleichen. Eine ältere Revision öffnen und den Inhalt verifizieren.",
+        "x": 24,
+        "y": 519,
+        "w": 338,
+        "color": "white"
+      },
+      {
+        "id": "bestand-20261216-4",
+        "parent": "bestand-20261216",
+        "type": "note",
+        "title": "Terminkalender · Verweis",
+        "body": "Das Office öffnet Google Kalender. Die Wochenansicht aus dem Entwicklungszweig ist hier nicht eingebunden.\n\nAbnahme offen · Einen autorisierten Testtermin im Office anlegen und die identische Termin-ID nach Neuladen prüfen.",
+        "x": 394,
+        "y": 519,
+        "w": 338,
+        "color": "white"
+      },
+      {
+        "id": "bestand-20261216-5",
+        "parent": "bestand-20261216",
+        "type": "note",
+        "title": "Veröffentlichung · extern",
+        "body": "Der Vorschau-Build lief über GitHub und Vercel. Scuirrel selbst startet und überwacht keine Veröffentlichung.\n\nAbnahme offen · Aus einem Board eine Vorschau starten. Commit, URL und Fehlerstatus zur Karte zurückmelden.",
+        "x": 764,
+        "y": 519,
+        "w": 338,
+        "color": "white"
+      },
+      {
+        "id": "bestand-20261216-6",
+        "parent": "bestand-20261216",
+        "type": "note",
+        "title": "Forschung · Belege",
+        "body": "Die Codebrücke zeigt vorhandene Befunde. Automatische Versuche und die Rückmeldung von Messbrücke und Professor sind offen.\n\nAbnahme offen · Eine Hypothese samt Gegenprobe ausführen und Messwerte mit Quelle an die Karte hängen.",
+        "x": 24,
+        "y": 1014,
+        "w": 338,
+        "color": "white"
+      },
+      {
+        "id": "bestand-20261216-7",
+        "parent": "bestand-20261216",
+        "type": "note",
+        "title": "Falcon · Übergabe offen",
+        "body": "Ein geräteübergreifender Zugriff der Web-App auf die Ablage ist nicht nachgewiesen. Issue #4 behandelt separat den Fall FR-I999-AP1.\n\nAbnahme offen · Dasselbe Objekt am Zielgerät anhand von Fall-ID, Revision und Prüfsumme wiederfinden.",
+        "x": 394,
+        "y": 1014,
+        "w": 338,
+        "color": "white"
+      },
+      {
+        "id": "bestand-20261216-8",
+        "parent": "bestand-20261216",
+        "type": "note",
+        "title": "Motion Studio · Not-Aus inaktiv",
+        "body": "Werkstattlinks öffnen Ziele. Der Entwurf für eine Sperre neuer Anfragen belegt keinen Stopp laufender Prozesse.\n\nAbnahme offen · In einer isolierten Testumgebung Start, Stopp laufender Arbeit, Sperre neuer Aufträge und kontrollierten Wiederanlauf prüfen.",
+        "x": 764,
+        "y": 1014,
+        "w": 338,
+        "color": "yellow"
+      }
+    ],
+    "connections": [
+      {
+        "id": "ref0-1",
+        "from": "bestand-20261216-0",
+        "to": "bestand-20261216-1",
+        "label": "Bezug"
+      },
+      {
+        "id": "ref1-2",
+        "from": "bestand-20261216-1",
+        "to": "bestand-20261216-2",
+        "label": "Bezug"
+      },
+      {
+        "id": "ref0-3",
+        "from": "bestand-20261216-0",
+        "to": "bestand-20261216-3",
+        "label": "Bezug"
+      },
+      {
+        "id": "ref1-4",
+        "from": "bestand-20261216-1",
+        "to": "bestand-20261216-4",
+        "label": "Bezug"
+      },
+      {
+        "id": "ref2-5",
+        "from": "bestand-20261216-2",
+        "to": "bestand-20261216-5",
+        "label": "Bezug"
+      },
+      {
+        "id": "ref3-6",
+        "from": "bestand-20261216-3",
+        "to": "bestand-20261216-6",
+        "label": "Bezug"
+      },
+      {
+        "id": "ref4-7",
+        "from": "bestand-20261216-4",
+        "to": "bestand-20261216-7",
+        "label": "Bezug"
+      },
+      {
+        "id": "ref5-8",
+        "from": "bestand-20261216-5",
+        "to": "bestand-20261216-8",
+        "label": "Bezug"
+      }
+    ],
+    "views": {}
+  },
+  "assets": {}
+}

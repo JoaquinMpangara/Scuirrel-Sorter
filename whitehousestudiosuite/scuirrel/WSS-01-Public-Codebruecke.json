@@ -1,0 +1,290 @@
+{
+  "format": "scuirrel-code-bridge/1",
+  "sourceCommit": "a14d33c2c518285ce84572fb1030848715774177",
+  "exportedAt": "2026-12-17T16:21:02+00:00",
+  "records": [
+    {
+      "id": "WSS-01-PUBLIC-start",
+      "type": "report",
+      "title": "WhitehouseStudioSuite",
+      "project": "WhitehouseStudioSuite",
+      "status": "public",
+      "day": "2026-12-17",
+      "body": "Die öffentliche Vorschau läuft ohne Anmeldung. Die Arbeit bleibt im Browser. Sichere Projekte vor dem Schließen als Datei.",
+      "links": [
+        {
+          "target": "WSS-01-PUBLIC-website",
+          "relation": "summarizes"
+        },
+        {
+          "target": "WSS-01-PUBLIC-logo",
+          "relation": "summarizes"
+        },
+        {
+          "target": "WSS-01-PUBLIC-flyer",
+          "relation": "summarizes"
+        }
+      ],
+      "provenance": {
+        "producer": "Codex",
+        "chat": "WhitehouseStudioSuite",
+        "location": "Scuirrel-Sorter",
+        "step": "Öffentliche Browserausgabe und Funktionstests",
+        "producedAt": "2026-12-17T16:21:02+00:00",
+        "sources": [
+          {
+            "uri": "https://github.com/JoaquinMpangara/Scuirrel-Sorter/blob/a14d33c2c518285ce84572fb1030848715774177/whitehousestudiosuite/README.md",
+            "revision": "a14d33c2c518285ce84572fb1030848715774177",
+            "sha256": "698b0ad4da7ceba3300d1aebdcc92418935fbb3ab4e16b12eeeba5c780e59855"
+          }
+        ]
+      }
+    },
+    {
+      "id": "WSS-01-PUBLIC-website",
+      "type": "report",
+      "title": "Website",
+      "project": "WhitehouseStudioSuite",
+      "status": "public",
+      "day": "2026-12-17",
+      "body": "Vier Layouts, Fotoauswahl und Textanimation. Das Website-ZIP enthält die fertige Seite. Das bearbeitbare Projekt speichert zusätzlich Briefing und Referenzen.",
+      "links": [],
+      "provenance": {
+        "producer": "Codex",
+        "chat": "WhitehouseStudioSuite",
+        "location": "Scuirrel-Sorter",
+        "step": "Öffentliche Browserausgabe und Funktionstests",
+        "producedAt": "2026-12-17T16:21:02+00:00",
+        "sources": [
+          {
+            "uri": "https://github.com/JoaquinMpangara/Scuirrel-Sorter/blob/a14d33c2c518285ce84572fb1030848715774177/whitehousestudiosuite/public/studio/editor/app.js",
+            "revision": "a14d33c2c518285ce84572fb1030848715774177",
+            "sha256": "bb3d1a9da4b1cd7e5988ebd899153048beeea84f9ba3cef60b7a84240d3a3f6a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "WSS-01-PUBLIC-logo",
+      "type": "report",
+      "title": "Logo",
+      "project": "WhitehouseStudioSuite",
+      "status": "public",
+      "day": "2026-12-17",
+      "body": "Hintergrund entfernen, Farben reduzieren und das Ergebnis als PNG oder SVG speichern. Das Logo lässt sich an den Flyer übergeben.",
+      "links": [],
+      "provenance": {
+        "producer": "Codex",
+        "chat": "WhitehouseStudioSuite",
+        "location": "Scuirrel-Sorter",
+        "step": "Öffentliche Browserausgabe und Funktionstests",
+        "producedAt": "2026-12-17T16:21:02+00:00",
+        "sources": [
+          {
+            "uri": "https://github.com/JoaquinMpangara/Scuirrel-Sorter/blob/a14d33c2c518285ce84572fb1030848715774177/whitehousestudiosuite/public/studio/editor/logo-editor.js",
+            "revision": "a14d33c2c518285ce84572fb1030848715774177",
+            "sha256": "af513b850e9ecd9e1ddaf76007337fc253a9ff502ead87ee113ad8e28b5e3ed6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "WSS-01-PUBLIC-flyer",
+      "type": "report",
+      "title": "Flyer",
+      "project": "WhitehouseStudioSuite",
+      "status": "public",
+      "day": "2026-12-17",
+      "body": "Drei Vorlagen mit Ebenen. Bearbeiten, rückgängig machen, erneut laden und als PNG oder SVG exportieren.",
+      "links": [],
+      "provenance": {
+        "producer": "Codex",
+        "chat": "WhitehouseStudioSuite",
+        "location": "Scuirrel-Sorter",
+        "step": "Öffentliche Browserausgabe und Funktionstests",
+        "producedAt": "2026-12-17T16:21:02+00:00",
+        "sources": [
+          {
+            "uri": "https://github.com/JoaquinMpangara/Scuirrel-Sorter/blob/a14d33c2c518285ce84572fb1030848715774177/whitehousestudiosuite/public/studio/editor/flyer.js",
+            "revision": "a14d33c2c518285ce84572fb1030848715774177",
+            "sha256": "6e2df389401817d7cde253badfed89d9021d701a5a644ffac239c487731ba3cc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "WSS-01-PUBLIC-test",
+      "type": "report",
+      "title": "Prüfstand · a14d33c",
+      "project": "WhitehouseStudioSuite",
+      "status": "passed",
+      "day": "2026-12-17",
+      "body": "Sieben Prüfungen bestanden. 16 von 16 Dateien ohne Anmeldung abgerufen und mit dem Quellstand verglichen. Browserabläufe bei 390 und 1440 Pixeln lokal geprüft.",
+      "links": [
+        {
+          "target": "WSS-01-PUBLIC-start",
+          "relation": "supports"
+        }
+      ],
+      "provenance": {
+        "producer": "Codex",
+        "chat": "WhitehouseStudioSuite",
+        "location": "Scuirrel-Sorter",
+        "step": "Öffentliche Browserausgabe und Funktionstests",
+        "producedAt": "2026-12-17T16:21:02+00:00",
+        "sources": [
+          {
+            "uri": "https://github.com/JoaquinMpangara/Scuirrel-Sorter/blob/a14d33c2c518285ce84572fb1030848715774177/whitehousestudiosuite/tests/browser.mjs",
+            "revision": "a14d33c2c518285ce84572fb1030848715774177",
+            "sha256": "423566a182d38bd22b703e0c88f8fa856a10fd9f0c0e969aae52179357488f33"
+          },
+          {
+            "uri": "https://github.com/JoaquinMpangara/Scuirrel-Sorter/blob/a14d33c2c518285ce84572fb1030848715774177/whitehousestudiosuite/verify-live.mjs",
+            "revision": "a14d33c2c518285ce84572fb1030848715774177",
+            "sha256": "1af1f80d8c4cdc654212f10d7daa1d94687440cf0925e3fa15842e0e2f3f6dde"
+          },
+          {
+            "uri": "https://github.com/JoaquinMpangara/Scuirrel-Sorter/blob/a14d33c2c518285ce84572fb1030848715774177/whitehousestudiosuite/tests/routes.mjs",
+            "revision": "a14d33c2c518285ce84572fb1030848715774177",
+            "sha256": "e2a98cfe9b566214735712cc203b4ef4756310067b2ed4f4247d9f27c2d51aed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "WSS-01-PUBLIC-scope",
+      "type": "finding",
+      "title": "Offene Dienste",
+      "project": "WhitehouseStudioSuite",
+      "status": "open",
+      "day": "2026-12-17",
+      "body": "Gemeinsames Konto, Cloud-Sync und KI sind deaktiviert. Das alte Speziallayout verwendet beim Import die neue Vorlage. Eigene Inhalte bleiben im Projekt.",
+      "links": [
+        {
+          "target": "WSS-01-PUBLIC-start",
+          "relation": "challenges"
+        }
+      ],
+      "provenance": {
+        "producer": "Codex",
+        "chat": "WhitehouseStudioSuite",
+        "location": "Scuirrel-Sorter",
+        "step": "Öffentliche Browserausgabe und Funktionstests",
+        "producedAt": "2026-12-17T16:21:02+00:00",
+        "sources": [
+          {
+            "uri": "https://github.com/JoaquinMpangara/Scuirrel-Sorter/blob/a14d33c2c518285ce84572fb1030848715774177/whitehousestudiosuite/response.mjs",
+            "revision": "a14d33c2c518285ce84572fb1030848715774177",
+            "sha256": "1492b68ede449dccd72cee6a59597df360ba541c936ed8e0d0884db666851423"
+          }
+        ]
+      }
+    }
+  ],
+  "code": {
+    "nodes": [
+      {
+        "id": "studio.mjs",
+        "title": "studio.mjs",
+        "kind": "code",
+        "path": "whitehousestudiosuite/studio.mjs",
+        "sha256": "ca48875eb7a06c836ebdb629007a119f48eb628b4a5db370723d65765f2d253f"
+      },
+      {
+        "id": "response.mjs",
+        "title": "response.mjs",
+        "kind": "code",
+        "path": "whitehousestudiosuite/response.mjs",
+        "sha256": "1492b68ede449dccd72cee6a59597df360ba541c936ed8e0d0884db666851423"
+      },
+      {
+        "id": "verify-live.mjs",
+        "title": "verify-live.mjs",
+        "kind": "code",
+        "path": "whitehousestudiosuite/verify-live.mjs",
+        "sha256": "1af1f80d8c4cdc654212f10d7daa1d94687440cf0925e3fa15842e0e2f3f6dde"
+      },
+      {
+        "id": "tests/browser.mjs",
+        "title": "browser.mjs",
+        "kind": "code",
+        "path": "whitehousestudiosuite/tests/browser.mjs",
+        "sha256": "423566a182d38bd22b703e0c88f8fa856a10fd9f0c0e969aae52179357488f33"
+      },
+      {
+        "id": "tests/routes.mjs",
+        "title": "routes.mjs",
+        "kind": "code",
+        "path": "whitehousestudiosuite/tests/routes.mjs",
+        "sha256": "e2a98cfe9b566214735712cc203b4ef4756310067b2ed4f4247d9f27c2d51aed"
+      },
+      {
+        "id": "public/studio/editor/app.js",
+        "title": "app.js",
+        "kind": "code",
+        "path": "whitehousestudiosuite/public/studio/editor/app.js",
+        "sha256": "bb3d1a9da4b1cd7e5988ebd899153048beeea84f9ba3cef60b7a84240d3a3f6a"
+      },
+      {
+        "id": "public/studio/editor/logo-editor.js",
+        "title": "logo-editor.js",
+        "kind": "code",
+        "path": "whitehousestudiosuite/public/studio/editor/logo-editor.js",
+        "sha256": "af513b850e9ecd9e1ddaf76007337fc253a9ff502ead87ee113ad8e28b5e3ed6"
+      },
+      {
+        "id": "public/studio/editor/logo-core.mjs",
+        "title": "logo-core.mjs",
+        "kind": "code",
+        "path": "whitehousestudiosuite/public/studio/editor/logo-core.mjs",
+        "sha256": "57308033b9abab72a7d5854121766a3910767b84402775c3a4f0c4d2a9568259"
+      },
+      {
+        "id": "public/studio/editor/flyer.js",
+        "title": "flyer.js",
+        "kind": "code",
+        "path": "whitehousestudiosuite/public/studio/editor/flyer.js",
+        "sha256": "6e2df389401817d7cde253badfed89d9021d701a5a644ffac239c487731ba3cc"
+      },
+      {
+        "id": "public/studio/editor/flyer-core.mjs",
+        "title": "flyer-core.mjs",
+        "kind": "code",
+        "path": "whitehousestudiosuite/public/studio/editor/flyer-core.mjs",
+        "sha256": "c2b9eedec1ecc362692b0f267aa01ab31d7cc8ad61aa69138f471d0c9249ec07"
+      }
+    ],
+    "edges": [
+      {
+        "from": "studio.mjs",
+        "to": "response.mjs",
+        "relation": "imports"
+      },
+      {
+        "from": "verify-live.mjs",
+        "to": "studio.mjs",
+        "relation": "imports"
+      },
+      {
+        "from": "tests/browser.mjs",
+        "to": "studio.mjs",
+        "relation": "imports"
+      },
+      {
+        "from": "tests/routes.mjs",
+        "to": "studio.mjs",
+        "relation": "imports"
+      },
+      {
+        "from": "public/studio/editor/logo-editor.js",
+        "to": "public/studio/editor/logo-core.mjs",
+        "relation": "imports"
+      },
+      {
+        "from": "public/studio/editor/flyer.js",
+        "to": "public/studio/editor/flyer-core.mjs",
+        "relation": "imports"
+      }
+    ]
+  }
+}

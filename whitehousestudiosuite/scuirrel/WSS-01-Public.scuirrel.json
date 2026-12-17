@@ -1,0 +1,141 @@
+{
+  "format": "scuirrel/1",
+  "created": "2026-12-17T16:21:02+00:00",
+  "workspace": {
+    "version": 1,
+    "rootId": "WSS-01-PUBLIC",
+    "active": "WSS-01-PUBLIC",
+    "nodes": [
+      {
+        "id": "WSS-01-PUBLIC",
+        "title": "WhitehouseStudioSuite · Öffentlich",
+        "type": "board",
+        "parent": null,
+        "x": 0,
+        "y": 0,
+        "w": 310,
+        "color": "blue"
+      },
+      {
+        "id": "WSS-01-PUBLIC-start",
+        "parent": "WSS-01-PUBLIC",
+        "type": "note",
+        "title": "WhitehouseStudioSuite",
+        "body": "Die öffentliche Vorschau läuft ohne Anmeldung. Die Arbeit bleibt im Browser. Sichere Projekte vor dem Schließen als Datei.\n\nhttps://whitehousestudiosuite.joaquinmp.chatgpt.site/studio/",
+        "x": 36,
+        "y": 32,
+        "w": 333,
+        "color": "green",
+        "repo": "Scuirrel-Sorter",
+        "rev": "a14d33c2c518285ce84572fb1030848715774177"
+      },
+      {
+        "id": "WSS-01-PUBLIC-website",
+        "parent": "WSS-01-PUBLIC",
+        "type": "note",
+        "title": "Website",
+        "body": "Vier Layouts, Fotoauswahl und Textanimation. Das Website-ZIP enthält die fertige Seite. Das bearbeitbare Projekt speichert zusätzlich Briefing und Referenzen.\n\nhttps://whitehousestudiosuite.joaquinmp.chatgpt.site/studio/editor/",
+        "x": 408,
+        "y": 32,
+        "w": 333,
+        "color": "white",
+        "repo": "Scuirrel-Sorter",
+        "rev": "a14d33c2c518285ce84572fb1030848715774177"
+      },
+      {
+        "id": "WSS-01-PUBLIC-logo",
+        "parent": "WSS-01-PUBLIC",
+        "type": "note",
+        "title": "Logo",
+        "body": "Hintergrund entfernen, Farben reduzieren und das Ergebnis als PNG oder SVG speichern. Das Logo lässt sich an den Flyer übergeben.\n\nhttps://whitehousestudiosuite.joaquinmp.chatgpt.site/studio/editor/#logo-editor",
+        "x": 780,
+        "y": 32,
+        "w": 333,
+        "color": "white",
+        "repo": "Scuirrel-Sorter",
+        "rev": "a14d33c2c518285ce84572fb1030848715774177"
+      },
+      {
+        "id": "WSS-01-PUBLIC-flyer",
+        "parent": "WSS-01-PUBLIC",
+        "type": "note",
+        "title": "Flyer",
+        "body": "Drei Vorlagen mit Ebenen. Bearbeiten, rückgängig machen, erneut laden und als PNG oder SVG exportieren.\n\nhttps://whitehousestudiosuite.joaquinmp.chatgpt.site/studio/editor/flyer.html",
+        "x": 36,
+        "y": 468,
+        "w": 333,
+        "color": "white",
+        "repo": "Scuirrel-Sorter",
+        "rev": "a14d33c2c518285ce84572fb1030848715774177"
+      },
+      {
+        "id": "WSS-01-PUBLIC-test",
+        "parent": "WSS-01-PUBLIC",
+        "type": "note",
+        "title": "Prüfstand · a14d33c",
+        "body": "Sieben Prüfungen bestanden. 16 von 16 Dateien ohne Anmeldung abgerufen und mit dem Quellstand verglichen. Browserabläufe bei 390 und 1440 Pixeln lokal geprüft.\n\nhttps://github.com/JoaquinMpangara/Scuirrel-Sorter/commit/a14d33c2c518285ce84572fb1030848715774177",
+        "x": 408,
+        "y": 468,
+        "w": 333,
+        "color": "blue",
+        "repo": "Scuirrel-Sorter",
+        "rev": "a14d33c2c518285ce84572fb1030848715774177"
+      },
+      {
+        "id": "WSS-01-PUBLIC-scope",
+        "parent": "WSS-01-PUBLIC",
+        "type": "note",
+        "title": "Offene Dienste",
+        "body": "Gemeinsames Konto, Cloud-Sync und KI sind deaktiviert. Das alte Speziallayout verwendet beim Import die neue Vorlage. Eigene Inhalte bleiben im Projekt.\n\nhttps://github.com/JoaquinMpangara/Scuirrel-Sorter/commit/a14d33c2c518285ce84572fb1030848715774177",
+        "x": 780,
+        "y": 468,
+        "w": 333,
+        "color": "yellow",
+        "repo": "Scuirrel-Sorter",
+        "rev": "a14d33c2c518285ce84572fb1030848715774177"
+      }
+    ],
+    "connections": [
+      {
+        "id": "WSS-01-PUBLIC-edge-0",
+        "label": "summarizes",
+        "from": "WSS-01-PUBLIC-start",
+        "to": "WSS-01-PUBLIC-website"
+      },
+      {
+        "id": "WSS-01-PUBLIC-edge-1",
+        "label": "summarizes",
+        "from": "WSS-01-PUBLIC-start",
+        "to": "WSS-01-PUBLIC-logo"
+      },
+      {
+        "id": "WSS-01-PUBLIC-edge-2",
+        "label": "summarizes",
+        "from": "WSS-01-PUBLIC-start",
+        "to": "WSS-01-PUBLIC-flyer"
+      },
+      {
+        "id": "WSS-01-PUBLIC-edge-3",
+        "label": "supports",
+        "from": "WSS-01-PUBLIC-test",
+        "to": "WSS-01-PUBLIC-start"
+      },
+      {
+        "id": "WSS-01-PUBLIC-edge-4",
+        "label": "challenges",
+        "from": "WSS-01-PUBLIC-scope",
+        "to": "WSS-01-PUBLIC-start"
+      }
+    ],
+    "views": {
+      "WSS-01-PUBLIC": {
+        "x": 0,
+        "y": 0,
+        "z": 0.75,
+        "initialized": true,
+        "mode": "magazine"
+      }
+    }
+  },
+  "assets": {}
+}

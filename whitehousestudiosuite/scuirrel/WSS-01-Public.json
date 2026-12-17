@@ -1,0 +1,42 @@
+{
+  "mission": "WSS-01",
+  "project": "WhitehouseStudioSuite",
+  "status": "public_preview",
+  "url": "https://whitehousestudiosuite.joaquinmp.chatgpt.site/studio/",
+  "sourceCommit": "a14d33c2c518285ce84572fb1030848715774177",
+  "source": "https://github.com/JoaquinMpangara/Scuirrel-Sorter/commit/a14d33c2c518285ce84572fb1030848715774177",
+  "observed": "2026-12-17T16:21:02+00:00",
+  "tests": {
+    "local": 7,
+    "failed": 0,
+    "chromiumWidths": [
+      390,
+      1440
+    ],
+    "anonymousHttp": 16
+  },
+  "sha256": "7629937261bdafb3dd4b1d195eaf5db2bd788db45afb8620ff4f732f5f3057d2",
+  "assets": {
+    "/studio/": "1a1bb8f2f517fc2ad958b69ebdbb381b6941424479f5a542e536684907d6f7f6",
+    "/studio/status.js": "3778bc1314a959adfd0be7a33718bc679e467e322889bbddbd1268a0f15cfb88",
+    "/studio/studio.css": "84be10235ab86a5c72fdce924b0baec0723f6eb84da817592061518e840696b6",
+    "/studio/editor.css": "5f8c3f664cd64d02b62418ed665b3d6728c8007f34a35435cd01382d2228ff09",
+    "/studio/editor/": "e333af63eafc5878a8e4c39b47147871dbda28bff893fa5cee731ed26c9dc9fe",
+    "/studio/editor/style.css": "869d691e8b70bf00adde3caf2ba470d7ef0516d014a2cc0507f983ed0c62b75c",
+    "/studio/editor/app.js": "bb3d1a9da4b1cd7e5988ebd899153048beeea84f9ba3cef60b7a84240d3a3f6a",
+    "/studio/editor/logo-editor.js": "af513b850e9ecd9e1ddaf76007337fc253a9ff502ead87ee113ad8e28b5e3ed6",
+    "/studio/editor/logo-core.mjs": "57308033b9abab72a7d5854121766a3910767b84402775c3a4f0c4d2a9568259",
+    "/studio/editor/flyer.html": "a2566b576afca275e6458e5344c98310786ebd84daefb2bbf42714b6501b1533",
+    "/studio/editor/flyer.css": "8d7f8efe211dac2376df54aea527cbe57f997153d8b20c037b6c4eb2fae0484d",
+    "/studio/editor/flyer.js": "6e2df389401817d7cde253badfed89d9021d701a5a644ffac239c487731ba3cc",
+    "/studio/editor/flyer-core.mjs": "c2b9eedec1ecc362692b0f267aa01ab31d7cc8ad61aa69138f471d0c9249ec07",
+    "/studio/editor/demo.png": "7dc9f39aeba0675ae82645335615bb0bc68cc59a2998ba2cbadccae36c449dfa",
+    "/studio/editor/logo.svg": "6ab3feb503b7f378be675af0ee309cb2d0bb93422f54e10226ffcc448334eb2a",
+    "/studio/editor/example.json": "fc74c94f459704951d69a5ca384b616c1392252e3d6b403d00492d882dc1a68f"
+  },
+  "services": {
+    "login": false,
+    "cloudSync": false,
+    "ai": false
+  }
+}

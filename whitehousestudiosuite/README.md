@@ -45,3 +45,9 @@ Bei vorhandenem Chromium lässt sich der Pfad mit `CHROMIUM_PATH` angeben. Die T
 ## Stand der Veröffentlichung
 
 WSS-01 umfasst den Browsercode in `public/studio/`, die Freigabeliste, den lokalen Server, den Worker-Bau, die Bildquelle in `sun.mjs` und die Tests. Die öffentliche Anwendung hat keinen Zugriff auf die Scuirrel-Datenbank. Lokale Bearbeitungen werden nicht automatisch an andere Geräte oder GitHub übertragen.
+
+## Scuirrel
+
+[Importierbare Pinnwand](scuirrel/WSS-01-Public.scuirrel.json) · [Codebrücke](scuirrel/WSS-01-Public-Codebruecke.json) · [Prüfsummen und öffentlicher Stand](scuirrel/WSS-01-Public.json)
+
+Der geprüfte Anwendungscode gehört zu [a14d33c](https://github.com/JoaquinMpangara/Scuirrel-Sorter/commit/a14d33c2c518285ce84572fb1030848715774177). Die zugehörigen Berichte folgen in einem eigenen Commit, damit der Verweis auf den Build unveränderlich bleibt. Die Pinnwand enthält sechs Karten und fünf Beziehungen. Die Codebrücke ordnet die Berichte mit SHA-256 dem jeweiligen Quelltext zu.

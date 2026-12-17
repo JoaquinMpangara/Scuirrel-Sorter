@@ -1,0 +1,15 @@
+#studio-boot { position: fixed; z-index: 99; left: 8px; right: 8px; bottom: 8px; background: #f3ca88; color: #271d0d; padding: 14px; margin: 0; border-radius: 6px; }
+#generate[disabled] { cursor: default; opacity: 1; background: var(--panel); color: var(--muted); border-color: var(--line); }
+.brand { font-family: system-ui, sans-serif; }
+.brand span { font-family: inherit; }
+@media (max-width: 700px) {
+  .panel { padding: 18px; }
+  .workspace, .workspace > * { min-width: 0; }
+  .segmented, .toolbar { max-width: 100%; }
+  .segmented { flex-wrap: wrap; }
+  .inspector, aside, .layers-panel, .properties { min-width: 0; }
+  .layer { min-width: 0; }
+  #logo-editor h2 { font-size: 32px; }
+  #logo-editor .le-actions { flex-wrap: wrap; }
+  #logo-editor figure, #logo-editor details { max-width: 100%; }
+}

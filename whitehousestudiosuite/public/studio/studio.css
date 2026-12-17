@@ -1,0 +1,38 @@
+:root {
+  color-scheme: dark;
+  background: #171915;
+  color: #f2f0e7;
+  font: 16px/1.5 "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --accent: #d5e797;
+  --line: #3a3e34;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+header { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 4vw; font-size: 17px; font-weight: 650; letter-spacing: -.04em; border-bottom: 1px solid var(--line); }
+.mark { width: 23px; height: 23px; border-radius: 50%; background: repeating-linear-gradient(-30deg,var(--accent) 0 3px,transparent 3px 5px); }
+.mode { margin-left: auto; font-size: 12px; font-weight: normal; color: var(--accent); letter-spacing: 0; }
+main { width: min(1110px,91vw); margin: clamp(40px,11vh,125px) auto 60px; }
+.label { color: var(--accent); font: 12px "IBM Plex Mono", Consolas, monospace; text-transform: uppercase; letter-spacing: .14em; }
+h1 { margin: 15px 0 42px; font: 400 clamp(36px,5vw,68px)/1.07 "Instrument Serif",Georgia,serif; letter-spacing: -.04em; }
+nav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+a { display: block; color: inherit; background: #21241f; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; text-decoration: none; }
+a:hover, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+svg { display: block; width: 100%; background: #a4b67f; }
+a:nth-child(2) svg { background: #c38d80; }
+a:nth-child(3) svg { background: #dec089; }
+a div { padding: clamp(16px,2vw,26px); }
+h2 { font-size: 23px; font-weight: 550; letter-spacing: -.04em; }
+
+a p, footer { font-size: 15px; color: #bdc3b4; margin-top: 6px; }
+footer { margin-top: 32px; border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; }
+@media (max-width: 760px) {
+  nav { grid-template-columns: 1fr; gap: 14px; }
+  header { gap: 7px; font-size: 15px; }
+  .mode { font-size: 11px; }
+  h1 { margin-bottom: 25px; }
+  svg { height: 120px; }
+  h2 { font-size: 21px; }
+  a p { font-size: 14px; }
+}
+
+.mode,.label,footer{font-size:14px}a p{font-size:16px}@media(max-width:540px){.mode{font-size:12px;max-width:95px;text-align:right}main{margin-top:32px}}

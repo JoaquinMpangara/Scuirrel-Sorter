@@ -1,0 +1,79 @@
+{
+  "routes": {
+    "/studio/": {
+      "file": "public/studio/index.html",
+      "mime": "text/html; charset=utf-8"
+    },
+    "/studio/status.js": {
+      "file": "public/studio/status.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    "/studio/studio.css": {
+      "file": "public/studio/studio.css",
+      "mime": "text/css; charset=utf-8"
+    },
+    "/studio/editor.css": {
+      "file": "public/studio/editor.css",
+      "mime": "text/css; charset=utf-8"
+    },
+    "/studio/editor/": {
+      "file": "public/studio/editor/index.html",
+      "mime": "text/html; charset=utf-8"
+    },
+    "/studio/editor/style.css": {
+      "file": "public/studio/editor/style.css",
+      "mime": "text/css; charset=utf-8"
+    },
+    "/studio/editor/app.js": {
+      "file": "public/studio/editor/app.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    "/studio/editor/logo-editor.js": {
+      "file": "public/studio/editor/logo-editor.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    "/studio/editor/logo-core.mjs": {
+      "file": "public/studio/editor/logo-core.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    "/studio/editor/flyer.html": {
+      "file": "public/studio/editor/flyer.html",
+      "mime": "text/html; charset=utf-8"
+    },
+    "/studio/editor/flyer.css": {
+      "file": "public/studio/editor/flyer.css",
+      "mime": "text/css; charset=utf-8"
+    },
+    "/studio/editor/flyer.js": {
+      "file": "public/studio/editor/flyer.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    "/studio/editor/flyer-core.mjs": {
+      "file": "public/studio/editor/flyer-core.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    "/studio/editor/demo.png": {
+      "file": "public/studio/editor/demo.png",
+      "mime": "image/png"
+    },
+    "/studio/editor/logo.svg": {
+      "file": "public/studio/editor/logo.svg",
+      "mime": "image/svg+xml"
+    },
+    "/studio/editor/example.json": {
+      "file": "public/studio/editor/example.json",
+      "mime": "application/json; charset=utf-8"
+    }
+  },
+  "headers": {
+    "Content-Security-Policy": "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; worker-src 'none'; frame-src 'self'; font-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data:",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Cache-Control": "no-store",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+    "Cross-Origin-Resource-Policy": "same-origin",
+    "X-DNS-Prefetch-Control": "off",
+    "X-Robots-Tag": "noindex, nofollow"
+  }
+}
